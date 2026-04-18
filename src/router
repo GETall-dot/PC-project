@@ -1,0 +1,52 @@
+import Vue from 'vue'
+import Router from 'vue-router'
+import Home from './components/show/home.vue'
+import Login from './components/serve/login.vue'
+import Regist from './components/serve/regist.vue'
+
+Vue.use(Router)
+
+export default new Router({
+  routes: [
+    {
+      path: '/',
+      name: 'Home',
+      component: Home
+    },
+     {
+      path: '/home',
+      name: 'HomeRedirect',
+      component: Home
+    },
+    {
+      path: '/login',
+      name: 'Login',
+      component: Login
+    },
+    {
+      path: '/regist',
+      name: 'Regist',
+      component: Regist
+    },
+    {
+      path: '/header',
+      name: 'HeaderView',
+      component: () => import('./components/show/HeaderView.vue')
+    },
+    {
+      path: '/usercent',
+      name: 'UserCenter',
+      component: () => import('./components/usercent/usercent.vue')
+    },
+    {
+      path: '/cart',
+      name: 'Cart',
+      component: () => import('./components/show/cart.vue')
+    },
+    {
+      path: '/class',
+      name: 'Class',
+      component: () => import('./components/show/class.vue')
+    }
+  ]
+})
